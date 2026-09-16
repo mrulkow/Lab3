@@ -1,0 +1,362 @@
+---
+title: 'Stats 250: Lab 3 Assignment'
+author: "Your Name"
+date: "`r Sys.Date()`"
+geometry: margin=0.50in
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 3
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+\newpage
+
+## Instructions
+
+Complete the Lab Exercises and In Your Own Words sections below. All lab assignments are out of 24 points with the following breakdown:
+
+- Lab Exercises (14 points): The seven exercises will be graded for correctness and are worth 2 points each. 
+
+- In Your Own Words (10 points): Two of these four questions will be graded for correctness and are worth 4 points each. The remaining two questions will be graded for completion and are worth 1 point each. The instructional team will decide which of the two questions will be evaluated for correctness after the assignment closes.
+
+Upon completion, follow the submission instructions at the bottom of this document. We encourage you to work on this assignment with a partner, but only active lab approach students (enrolled in the same lab section) may submit their work in pairs.
+
+
+## Background
+
+Open the *Lab3_Sleep_Study_Information* PDF (located in the Files window in the lower right corner). Take 3 - 5 minutes to read through the document. We will complete a Think-Pair-Share exercise once everyone is ready.
+
+
+## Data
+
+Use the following code chunks to read in and preview the data set. 
+
+```{r read_data}
+load("sleep.rda")
+```
+
+```{r preview_data}
+head(sleep)
+```
+
+And be sure to load in any necessary packages!
+
+```{r load_packages}
+library(ggplot2)
+library(stats250package)
+```
+
+
+## Lab Exercises (14 points)
+
+After reading the background above, complete the following lab exercises. Remember, these exercises are worth 2 points each and are graded for correctness.
+
+\newpage
+
+### Exercise 1
+
+You will tackle the first research question in Exercises 1 - 4. 
+
+Does caffeine consumption late in the day *harm* an individual’s sleep onset time (how long it takes them to fall asleep)?
+
+\ \newline
+
+**Categorical Analysis**
+
+Which *categorical* variable should be analyzed to address this research question?
+
+**Answer:** Replace this text with the name of the categorical variable
+
+
+Using notation, provide the null and alternative hypotheses that would address this research question. 
+
+Note: you may write "pi" as the parameter symbol.
+
+**Null Hypothesis (H0):** Replace this text with the null hypotheses
+
+**Alternative Hypothesis (Ha):** Replace this text with the alternative hypotheses
+
+
+***
+
+
+**Quantitative Analysis**
+
+Which *quantitative* variable should be analyzed to address this research question?
+
+**Answer:** Replace this text with the name of the quantitative variable
+
+
+Using notation, provide the null and alternative hypotheses that would address this research question. 
+
+Note: you may write "mu" as the parameter symbol.
+
+**Null Hypothesis (H0):** Replace this text with the null hypotheses
+
+**Alternative Hypothesis (Ha):** Replace this text with the alternative hypotheses
+
+
+
+\newpage
+
+### Exercise 2
+
+First, summarize the *categorical* variable of interest using a table. 
+
+```{r exercise2_table, error = T}
+# Replace this comment with your code
+
+```
+
+
+Then, run the desired hypothesis test using the *categorical* variable of interest. 
+
+```{r exercise2_hypothesis_test, error = T}
+# Replace this comment with your code
+
+```
+
+What level of evidence (not enough, some, strong, or very strong) do the sample data provide against the null hypothesis and in favor of the alternative hypothesis?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 3
+
+First, create a histogram for the *quantitative* variable of interest. Be sure to provide an informative plot title and informative axis labels.
+
+```{r exercise3_histogram, error = T}
+# Replace this comment with your code
+
+```
+
+Then, compute:
+
+- at least one numerical summary that appropriately describes the *center*
+- at least one numerical summary that appropriately describes the *spread*
+- Note: you are welcome to tackle these computations using a single function
+
+```{r exercise3_numerical_summaries, error = T}
+# Replace this comment with your code
+
+```
+
+Finally, use the histogram and the numerical summaries to provide a thorough description for the distribution of your quantitative variable by commenting on the (1) shape, (2) center, and (3) spread.  
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 4
+
+Run the desired hypothesis test using the *quantitative* variable of interest. 
+
+```{r exercise4, error = T}
+# Replace this comment with your code
+
+```
+
+What level of evidence (not enough, some, strong, or very strong) do the sample data provide against the null hypothesis and in favor of the alternative hypothesis?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 5
+
+You will tackle the second research question in Exercises 5 - 7. 
+
+Does caffeine consumption late in the day *harm* an individual’s sleep duration (the total time spent asleep)? 
+
+\ \newline
+
+**Categorical Analysis**
+
+Which *categorical* variable should be analyzed to address this research question?
+
+**Answer:** Replace this text with the name of the categorical variable
+
+
+Using notation, provide the null and alternative hypotheses that would address this research question. 
+
+Note: you may write "pi" as the parameter symbol.
+
+**Null Hypothesis (H0):** Replace this text with the null hypotheses
+
+**Alternative Hypothesis (Ha):** Replace this text with the alternative hypotheses
+
+
+***
+
+
+**Quantitative Analysis**
+
+Which *quantitative* variable should be analyzed to address this research question?
+
+**Answer:** Replace this text with the name of the quantitative variable
+
+
+Using notation, provide the null and alternative hypotheses that would address this research question. 
+
+Note: you may write "mu" as the parameter symbol.
+
+**Null Hypothesis (H0):** Replace this text with the null hypotheses
+
+**Alternative Hypothesis (Ha):** Replace this text with the alternative hypotheses
+
+
+
+\newpage
+
+### Exercise 6
+
+First, summarize the *categorical* variable of interest using a table. 
+
+```{r exercise6_table, error = T}
+# Replace this comment with your code
+
+```
+
+
+Then, run the desired hypothesis test using the *categorical* variable of interest. 
+
+```{r exercise6_hypothesis_test, error = T}
+# Replace this comment with your code
+
+```
+
+What level of evidence (not enough, some, strong, or very strong) do the sample data provide against the null hypothesis and in favor of the alternative hypothesis?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 7
+
+First, create a histogram for the *quantitative* variable of interest. Be sure to provide an informative plot title and informative axis labels.
+
+```{r exercise7_histogram, error = T}
+# Replace this comment with your code
+
+```
+
+
+Then, run the desired hypothesis test using the *quantitative* variable of interest. 
+
+```{r exercise7_hypothesis_test, error = T}
+# Replace this comment with your code
+
+```
+
+What level of evidence (not enough, some, strong, or very strong) do the sample data provide against the null hypothesis and in favor of the alternative hypothesis?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+## In Your Own Words (10 points)
+
+After completing the lab exercises above, complete the following four questions. Two of these questions will be selected by our instructional team to be graded for correctness - and will be worth 4 points each. The remaining two questions will be evaluated for completion - and will be worth 1 point each.
+
+### In Your Own Words 1
+
+With respect to the *second* research question...
+
+...define the categorical parameter of interest (pi) in context.
+
+**Answer:** Replace this text with your answer.
+
+
+...define the quantitative parameter of interest (mu) in context.
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### In Your Own Words 2
+
+With respect to the *second* research question, explain why the null values and direction of the alternative are appropriate for addressing the research question.
+
+**Categorical Analysis:** Replace this text with your answer.
+
+**Quantitative Analysis:** Replace this text with your answer.
+
+
+
+\newpage
+
+### In Your Own Words 3
+
+With respect to the *second* research question, provide a written conclusion to each test in context.
+
+**Categorical Analysis:** Replace this text with your answer.
+
+**Quantitative Analysis:** Replace this text with your answer.
+
+
+
+\newpage
+
+### In Your Own Words 4
+
+In a previous semester, students were asked to provide a definition (within context) for one of the computed p-values. With respect to the *categorical* analysis of the *second* research question, the following student response was provided:
+
+"The p-value associated with the z-test was found to be 0.2398. This values means that, assuming the null hypothesis is true, the probability of observing a sample proportion of 0.525 is 0.2398."
+
+If this definition were graded out of 4 points, how many points would you award the response? Why?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+## Submission Instructions
+
+Carefully follow the instructions below to properly submit your completed work.
+
+1. At the top of the document, updated the `author` field (in quotes!). *If you are submitting with a partner*, please include their name in the `author` field as well. Note: both names must appear in the same set of quotes (e.g., "John Smith and Jane Doe"). Do not change any of the other fields (title, date, output) at the top of the document.
+
+2. Click the **Knit** button. (*If you receive an error, check out the file titled "Tips_and_Common_Errors" found in the bottom right window.*)
+
+3. Click on the file titled `Lab3_Assignment.pdf` in the bottom right window and confirm that your work has knitted properly. 
+
+4. In the bottom right window, check the box next to `Lab3_Assignment.pdf`
+
+5. Click More > Export. Note: you may see a gear icon instead of "More".
+
+6. Click Download and save the file to your computer. Do not change the name of the file (Lab3_Assignment.pdf). 
+
+7. Head to Gradescope and navigate to the corresponding assignment. 
+
+8. Click "Submit PDF" and upload your saved `Lab3_Assignment.pdf` file. 
+
+9. Assign the pages of your document to the corresponding questions in Gradescope.
+
+10. Click "Submit". Confirm that the pages of your document match the corresponding questions in Gradescope.
+
+11. *If you are submitting with a partner*, click on "Group Members" at the bottom of the webpage. Search for your partner's name and click "Add".
+
+**Note:** only active lab approach students (enrolled in the same lab section) may submit their work in pairs.
+
+**Note:** you can resubmit as many times as needed until the posted deadline.
+
+

@@ -1,0 +1,248 @@
+---
+title: 'Stats 250: Lab 3 Resources'
+author: "Instructional Team"
+date: "`r Sys.Date()`"
+geometry: margin=0.50in
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 3
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+\newpage
+
+## Learning Objectives
+
+1. Summarize  categorical data
+2. Run a hypothesis test for a population proportion
+3. Summarize and plot quantitative data
+4. Run a hypothesis test for a population mean
+
+
+***
+
+
+## Key Terms
+
+Hypothesis testing is a formal method for using sample data to evaluate claims about population parameters that are typically unknown. In today's lab, we will evaluate claims made about:
+
+- an unknown population proportion (pi)
+- an unknown population mean (mu)
+
+We will do this using a z-test and a t-test, respectively. 
+
+
+***
+
+
+## Load External Packages
+
+Run the code chunk below to load in the necessary packages for today's lab.
+
+```{r load_external_packages}
+library(stats250package)
+library(ggplot2)
+```
+
+Without loading these packages (by running the code chunk above), you will not be able to run any of the code chunks below. Loading packages is always done near the top of a document so that package-dependent code falls below. 
+
+
+\newpage
+
+
+## Tables
+
+The city of Ann Arbor, which residents affectionately call "Tree Town", regularly assesses the health of public trees through a project call The Urban Forest. The data set below contains a random sample of 200 trees found in parks around Ann Arbor. Run the code chunks below to load and preview the data. 
+
+```{r read_a2trees}
+load("a2trees_sample.rda")
+```
+
+```{r preview_a2trees}
+head(a2trees)
+```
+
+The variable `Health` categorizes trees as Very Good, Good, Neutral, Bad, or Very Bad. If we wanted to summarize this *categorical* variable, we could do so using a table. 
+
+```{r table_example}
+table(a2trees$Health)
+```
+
+This table shows us the number of observational units that fall into each group of the categorical variable.
+
+
+\newpage
+
+
+## z-Test for a Population Proportion (pi)
+
+After a recent initiative to improve the health of trees, the city would like to assess if more than 30% of trees found in local parks are listed as being in "Good" or "Very Good" health. 
+
+From the table created above, we observe that 16 + 57 = 73 trees fall into these two health categories (or pi.hat = 73/200 = 0.365). Does this sample proportion provide evidence in favor of the claim? Let's run a z-test to find out!
+
+We can use the `z.test()` function from our `stats250package` to run the corresponding hypothesis test. The code would look like this:
+
+```{r z_test_example}
+z.test(x = 73, n = 200, pi = 0.30, alternative = "greater")
+```
+
+The arguments are as follows:
+
+- `x`: the number of observed successes
+- `n`: the sample size
+- `pi`: the *hypothesized* proportion (from the null hypothesis)
+- `alternative`: the direction of the alternative hypothesis ("greater", "less", or "two.sided")
+
+The output provides us with:
+
+- a summary of the data and the null probability
+- the observed z-test statistic and corresponding p-value
+- the alternative hypothesis that was tested
+- a 95% confidence interval (this can be ignored)
+- the sample estimate (pi_hat)
+
+*Think About It:* What conclusion would be drawn from this sample data?
+
+
+\newpage
+
+
+## Numerical Summaries and Histograms
+
+The National Health and Nutrition Examination Survey (NHANES) is a program of studies designed to assess the health and nutritional status of adults and children in the United States. Data for a random sample of US adults (aged 18+) can be found below: 
+
+```{r read_nhanes}
+nhanes <- read.csv("nhanes_sample.csv")
+```
+
+```{r preview_nhanes}
+head(nhanes)
+```
+
+This specific NHANES data set includes the following variables:
+
+- `height`: height (in cm)
+- `weight`: weight (in kg)
+- `BMI`: body mass index (in kg/m^2)
+- `arm`: arm circumference (in cm)
+- `chol`: cholesterol level (in mg)
+- `iron`: iron level (in mg)
+- `hgb`: hemoglobin (in g/deciliter)
+- `caffeine`: daily caffeine intake (in mg)
+- `rbcc`: red blood cell count (in millions of cells/microliter)
+- `wbcc`: white blood cell count (in millions of cells/microliter)
+
+Suppose we are interested in analyzing the daily caffeine intake of US adults using this data set. 
+
+To provide a six-number summary of this *quantitative* variable, we can use the `summary()` function:
+
+```{r summary_example}
+summary(nhanes$caffeine)
+```
+
+As we learned back in back in Lab 1, there are several other functions that could be helpful in summarizing a *quantitative* variable (including `mean()`, `median()`, `sd()`, `min()`, `max()`, `quantile()`, etc.).
+
+We can also visualize the distribution of a quantitative variable by creating a histogram. The `ggplot()` function (from the `ggplot2` package) is a very helpful tool for creating powerful graphics. The code for creating a histogram of daily caffeine intake would look like this:
+
+```{r histogram_example}
+ggplot(data = nhanes, aes(x = caffeine)) + 
+  
+  geom_histogram(bins = 9,
+                 color = "black",
+                 fill = "white") +
+  
+  labs(title = "Histogram of Daily Caffeine Intake",
+       subtitle = "(for a sample of 82 NHANES participants)",
+       x = "Daily Caffeine Intake (in mg)",
+       y = "Frequency")
+```
+
+Let's break down the code above:
+
+1. The first line of code specifies the variable that we wish to plot (`caffeine`) and the data set in which that variable exists (`nhanes`). 
+
+2. The second section of code specifies the "geometric object" (or type of plot we wish to create). Some other geometric objects that we'll use throughout this semester are listed below. Each of these geometric objects will have their own arguments to specify. In the code above, the number of bins was specified (`bins`) - as well as the outline (`color`) and fill (`fill`) colors of the bins.
+
+    - `geom_bar()` (bar chart)
+    - `geom_boxplot()` (boxplot)
+    - `geom_point()` (scatterplot)
+
+3. The last section of code specifies the labels of the plot. Each label must be provided in a set of quotes.  
+
+There is quite a bit going on with this code! Remember, you will always be provided examples that you can copy, paste, and edit. With the `ggplot()` function, be especially careful with commas, parentheses, quotes, and plus signs! 
+
+
+### Number of Bins
+
+When specifying the `bins` argument for the `geom_histogram()` object, we want to provide a number that isn't too small (creating a plot that doesn't have enough detail) or too large (creating a plot with too much detail). A good rule of thumb is to use a number close to the square root of the number of plotted observations.
+
+
+### Histogram Demo
+
+Read in the `penguins` data set (used in Lab 1) by running the code chunk below.
+
+```{r read_penguins}
+penguins <- read.csv(file = "penguins.csv")
+```
+
+**Demo #1**: Create a histogram of penguin body masses. Play around with the number of bins, outline color, and fill color! (https://r-charts.com/colors/)
+
+```{r demo1}
+# Replace this comment with your code
+
+```
+
+
+\newpage
+
+
+## t-Test for a Population Mean (mu)
+
+Ten years ago, the average daily caffeine intake for US adults was reported to be 148 mg. Suppose we wanted to assess if this mean has changed. 
+
+To run a hypothesis test for a population mean, we can use the `t.test()` function in R. The code would look like this:
+
+```{r t_test_example}
+t.test(nhanes$caffeine, mu = 148, alternative = "two.sided")
+```
+
+The required arguments of the `t.test()` function are:
+
+- `dataset$variable`: the sample data
+- `mu`: the *hypothesized* mean (from the null hypothesis)
+- `alternative`: the direction of the alternative hypothesis ("greater", "less", or "two.sided")
+
+The output provides us with:
+
+- the observed t-test statistic, degrees of freedom, and corresponding p-value
+- the alternative hypothesis that was tested
+- a 95% confidence interval (this can be ignored)
+- the sample estimate (mu_hat)
+
+*Think About It:* What conclusion would be drawn from this sample data?
+
+
+\newpage
+
+
+## Lecture Summaries
+
+If you need a refresher for lectures 6 and 7, check out the PDFs titled *Lecture_6_Hypothesis_Tests_for_pi* and *Lecture_7_Hypothesis_Tests_for_mu* (located in the Files window in the lower right corner).
+
+
+***
+
+
+## Lab Assignment
+
+Click on the file titled `Lab3_Assignment.Rmd` in the bottom right window to open up the lab assignment for today. Please do not hesitate to ask questions during lab today - sampling distributions are one of the toughest concepts we cover!
+
+
+## References
+
+Data were collected and made available by [Dr. Kristen Gorman](https://www.uaf.edu/cfos/people/faculty/detail/kristen-gorman.php) and the [Palmer Station, Antarctica LTER](https://pal.lternet.edu/), a member of the [Long Term Ecological Research Network](https://lternet.edu/), and the data were prepared by [Dr. Allison Horst](https://github.com/allisonhorst/palmerpenguins).
+
